@@ -1,0 +1,17 @@
+#!/bin/sh
+# Only pass display options and chip patterns to lm-sensors.
+set -eu
+base=/usr/rr/sensors-ro
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help)
+      printf '%s\n' 'Usage: sensors-ro [-A] [-f] [-j | -u] [-v] [CHIP ...]' \
+        'Read-only display. Example: sensors-ro -j coretemp-isa-0000'
+      exit 0 ;;
+    -A|--no-adapter|-f|--fahrenheit|-j|-u|-v|--version|--bus-list) ;;
+    -*|'') echo "sensors-ro: unsupported option: $arg" >&2; exit 2 ;;
+    *) ;; # positional chip pattern, never evaluated by this script
+  esac
+done
+export LD_LIBRARY_PATH="$base"
+exec "$base/sensors" -c "$base/sensors3.conf" "$@"

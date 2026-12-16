@@ -1,0 +1,24 @@
+version: 1
+name: sensors-ro
+description:
+  en_US: "Monitor temperatures and fan speeds without taking over fan control. Use instead of sensors. Keep cpuinfo for Info Center."
+  ar_SA: "مراقبة الحرارة وسرعة المراوح دون التحكم بها. استخدمه بدلاً من sensors وأبقِ cpuinfo لمركز المعلومات."
+  de_DE: "Temperaturen und Lüfterdrehzahlen ohne Lüftersteuerung anzeigen. Anstelle von sensors verwenden. Für das Info-Center cpuinfo behalten."
+  es_ES: "Muestra temperaturas y RPM sin controlar los ventiladores. Sustituye a sensors. Mantén cpuinfo para el Centro de información."
+  fr_FR: "Affiche les températures et les vitesses des ventilateurs sans les réguler. Remplace sensors. Gardez cpuinfo pour le Centre d’infos."
+  ja_JP: "ファンを制御せずに温度と回転数を監視します。sensors の代わりに使用し、情報センター用の cpuinfo は残してください。"
+  ko_KR: "팬을 제어하지 않고 온도와 회전 속도를 모니터링합니다. sensors 대신 사용하고 정보 센터용 cpuinfo는 유지하세요."
+  ru_RU: "Мониторинг температур и оборотов без управления вентиляторами. Используйте вместо sensors. Для центра информации оставьте cpuinfo."
+  th_TH: "แสดงอุณหภูมิและรอบพัดลมโดยไม่ควบคุมพัดลม ใช้แทน sensors และเก็บ cpuinfo ไว้สำหรับศูนย์ข้อมูล"
+  tr_TR: "Fanları kontrol etmeden sıcaklıkları ve fan hızlarını izler. sensors yerine kullanın. Bilgi Merkezi için cpuinfo eklentisini koruyun."
+  uk_UA: "Моніторинг температур і обертів без керування вентиляторами. Використовуйте замість sensors. Для центру інформації залиште cpuinfo."
+  vi_VN: "Theo dõi nhiệt độ và tốc độ quạt mà không điều khiển quạt. Dùng thay sensors và giữ cpuinfo cho Trung tâm thông tin."
+  zh_CN: "只读监测温度和风扇转速，保留 DSM 风扇选项，不接管调速。与 sensors 二选一，信息中心请保留 cpuinfo。"
+  zh_HK: "唯讀監測溫度和風扇轉速，保留 DSM 風扇選項，不接管調速。與 sensors 二選一，資訊中心請保留 cpuinfo。"
+  zh_TW: "唯讀監測溫度和風扇轉速，保留 DSM 風扇選項，不接管調速。與 sensors 二選一，資訊中心請保留 cpuinfo。"
+system: false
+params: false
+compile-script: "./prepare.sh"
+all:
+  install-script: "install.sh"
+  copy: ".build"
